@@ -1,0 +1,15 @@
+## local provider cache
+.terraform/
+
+## tfstate files
+*.tfstate
+*.tfstate.*
+
+## variable files
+*.tfvars
+
+## misc
+crash.log
+.DS_Store
+
+## .terraform.lock.hcl is NOT ignored on purpose, keep it committed
