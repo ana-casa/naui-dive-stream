@@ -86,7 +86,7 @@ naui-dive-stream/
 └── .github/workflows/
 ```
 
-`terraform/bootstrap/` is intentionally a standalone Terraform root (own init, own local state, never migrated) — it exists to solve the chicken-and-egg problem of remote state needing an S3 bucket that Terraform itself would normally manage. `terraform/` (the main config) points its backend at the bucket this bootstrap module creates.
+`terraform/bootstrap/` is intentionally a standalone Terraform root (own init, own local state, never migrated).
 
 ---
 
