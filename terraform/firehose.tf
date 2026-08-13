@@ -1,5 +1,5 @@
-resource "aws_kinesis_firehose_delivery_stream" "dive_events" {
-  name        = "firehose-dive-events"
+resource "aws_kinesis_firehose_delivery_stream" "dive_delivery" {
+  name        = "nds-firehose"
   destination = "extended_s3"
 
   kinesis_source_configuration {
@@ -9,7 +9,7 @@ resource "aws_kinesis_firehose_delivery_stream" "dive_events" {
 
   extended_s3_configuration {
     role_arn             = aws_iam_role.firehose.arn
-    bucket_arn           = aws_s3_bucket.data.arn
+    bucket_arn           = aws_s3_bucket.dive_data.arn
     prefix               = "raw/event_date=!{timestamp:yyyy-MM-dd}/"
     error_output_prefix  = "raw-errors/!{firehose:error-output-type}/"
     buffering_interval   = 60

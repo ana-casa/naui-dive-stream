@@ -38,8 +38,8 @@ resource "aws_iam_role_policy" "firehose" {
           "s3:PutObject"
         ]
         Resource = [
-          aws_s3_bucket.data.arn,
-          "${aws_s3_bucket.data.arn}/raw/*"
+          aws_s3_bucket.dive_data.arn,
+          "${aws_s3_bucket.dive_data.arn}/raw/*"
         ]
       }
     ]
@@ -79,10 +79,10 @@ resource "aws_iam_role_policy" "glue_s3" {
         "s3:ListBucket"
       ]
       Resource = [
-        aws_s3_bucket.data.arn,
-        "${aws_s3_bucket.data.arn}/raw/*",
-        "${aws_s3_bucket.data.arn}/processed/*",
-        "${aws_s3_bucket.data.arn}/scripts/*"
+        aws_s3_bucket.dive_data.arn,
+        "${aws_s3_bucket.dive_data.arn}/raw/*",
+        "${aws_s3_bucket.dive_data.arn}/processed/*",
+        "${aws_s3_bucket.dive_data.arn}/scripts/*"
       ]
     }]
   })

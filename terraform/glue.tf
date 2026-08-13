@@ -1,5 +1,5 @@
-resource "aws_glue_catalog_database" "dive_data" {
-  name = "dive_data"
+resource "aws_glue_catalog_database" "dive_etl" {
+  name = "nds-glue"
 }
 
 resource "aws_glue_job" "transform" {
@@ -8,7 +8,7 @@ resource "aws_glue_job" "transform" {
 
   command {
     name            = "glueetl"
-    script_location = "s3://${aws_s3_bucket.data.bucket}/scripts/transform.py"
+    script_location = "s3://${aws_s3_bucket.dive_data.bucket}/scripts/transform.py"
     python_version  = "3"
   }
 

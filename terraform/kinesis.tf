@@ -1,5 +1,5 @@
 resource "aws_kinesis_stream" "dive_events" {
-  name             = "naui-dive-stream"
+  name             = "nds-kinesis"
   shard_count      = 1
   retention_period = 24
 
