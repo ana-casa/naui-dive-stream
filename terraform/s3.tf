@@ -1,4 +1,4 @@
 resource "aws_s3_bucket" "dive_data" {
-  bucket = "nds-s3"
+  bucket = "naui-dive-stream-data"
 #   force_destroy = true
 }
